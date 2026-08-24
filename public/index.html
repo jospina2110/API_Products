@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda API · Gestión de Productos</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛍️</text></svg>" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🛍️</span>
+      <div>
+        <h1>Tienda API</h1>
+        <p>Gestión de productos · Node.js + Express + Prisma + MongoDB</p>
+      </div>
+    </div>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambiar tema" title="Cambiar tema">
+      <span class="theme-icon"></span>
+    </button>
+  </header>
+
+  <main class="layout">
+    <section class="column side">
+      <article class="card">
+        <h2>➕ Nuevo producto</h2>
+        <form id="product-form" novalidate>
+          <label>
+            Nombre
+            <input type="text" name="nombre" placeholder="Ej: Laptop" autocomplete="off" required />
+          </label>
+          <div class="grid-2">
+            <label>
+              Precio (COP)
+              <input type="number" name="precio" min="0" step="any" placeholder="2500000" required />
+            </label>
+            <label>
+              Stock
+              <input type="number" name="stock" min="0" step="1" placeholder="10" />
+            </label>
+          </div>
+          <label>
+            Categoría
+            <input type="text" name="categoria" placeholder="Ej: Tecnologia" autocomplete="off" required />
+          </label>
+          <ul id="form-errors" class="form-errors" hidden></ul>
+          <button type="submit" class="btn primary" id="submit-btn">Agregar producto</button>
+        </form>
+      </article>
+
+      <article class="card stats">
+        <h2>📊 Resumen</h2>
+        <div class="stat-row"><span>Total productos</span><strong id="stat-total">–</strong></div>
+        <div class="stat-row"><span>Unidades en stock</span><strong id="stat-stock">–</strong></div>
+        <div class="stat-row"><span>Valor del inventario</span><strong id="stat-value">–</strong></div>
+      </article>
+    </section>
+
+    <section class="column main">
+      <article class="card">
+        <div class="list-head">
+          <h2>📦 Productos</h2>
+          <button id="refresh-btn" class="btn ghost" type="button">↻ Actualizar</button>
+        </div>
+        <div class="table-wrap">
+          <table id="products-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Categoría</th>
+                <th class="num">Precio</th>
+                <th class="num">Stock</th>
+                <th class="actions-col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="products-body"></tbody>
+          </table>
+          <div id="empty-state" class="empty" hidden>
+            <span class="empty-icon">📭</span>
+            <p>No hay productos todavía.</p>
+            <small>Crea el primero con el formulario.</small>
+          </div>
+          <div id="loading" class="loading">Cargando productos…</div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="detail-dialog">
+    <div class="dialog-head">
+      <h3 id="detail-title">Detalle del producto</h3>
+      <button class="icon-btn" id="close-dialog" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <dl class="detail-grid" id="detail-body"></dl>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="foot">
+    API REST · <code>/products</code> · Examen M2
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
